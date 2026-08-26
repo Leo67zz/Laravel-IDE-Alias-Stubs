@@ -1,0 +1,39 @@
+{
+  "name": "laravel-ide-stubs",
+  "displayName": "Laravel IDE Alias Stubs",
+  "description": "從 composer.lock 自動產生 Laravel facade alias 的 IDE stub，並自動設定 Intelephense 讀取，不寫入專案目錄。",
+  "version": "0.4.0",
+  "publisher": "your-team",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:composer.lock"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "laravelIdeStubs.regenerate",
+        "title": "Laravel IDE Stubs: 重新產生 alias stub"
+      },
+      {
+        "command": "laravelIdeStubs.showOutput",
+        "title": "Laravel IDE Stubs: 顯示 log"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
