@@ -2,7 +2,7 @@
   "name": "laravel-ide-stubs",
   "displayName": "Laravel IDE Alias Stubs",
   "description": "從 composer.lock 自動產生 Laravel facade alias 的 IDE stub，並自動設定 Intelephense 讀取，不寫入專案目錄。",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "publisher": "your-team",
   "engines": {
     "vscode": "^1.85.0"
