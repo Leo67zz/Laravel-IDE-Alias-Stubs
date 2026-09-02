@@ -327,21 +327,8 @@ export function activate(context: vscode.ExtensionContext) {
 
   outputChannel.appendLine('Laravel IDE Alias Stubs 啟動中...');
 
-  // 開啟專案時先跑一次
-  generateForAllFolders();
-
-  // 監看每個 workspace folder 的 composer.lock 變動，自動重新產生
-  const watcher = vscode.workspace.createFileSystemWatcher('**/composer.lock');
-  watcher.onDidChange(() => generateForAllFolders());
-  watcher.onDidCreate(() => generateForAllFolders());
-  context.subscriptions.push(watcher);
-
-  // workspace folder 增減時（多 root 專案）也重新跑一次
-  context.subscriptions.push(
-    vscode.workspace.onDidChangeWorkspaceFolders(() => generateForAllFolders())
-  );
-
-  // 手動指令：立即重新產生
+  // 只有使用者明確執行指令時才產生 stub 與更新 .gitignore。
+  // 開啟 IDE、composer.lock 變動或 workspace folder 增減時都不會自動寫入檔案。
   context.subscriptions.push(
     vscode.commands.registerCommand('laravelIdeStubs.regenerate', async () => {
       outputChannel.appendLine('--- 手動觸發重新產生 ---');
@@ -359,5 +346,5 @@ export function activate(context: vscode.ExtensionContext) {
 }
 
 export function deactivate() {
-  // 不需要清除任何東西；下次啟動會覆蓋重寫 stub，.gitignore 規則保留即可。
+  // 不需要清除任何東西；使用者下次執行產生指令時會覆蓋 stub。
 }

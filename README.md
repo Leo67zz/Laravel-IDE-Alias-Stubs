@@ -1,12 +1,12 @@
 # Laravel IDE Alias Stubs
 
-自動從 `composer.lock`（套件在 `extra.laravel.aliases` 宣告的 alias）
+透過 VSCode 命令從 `composer.lock`（套件在 `extra.laravel.aliases` 宣告的 alias）
 與 `config/app.php`（`aliases` 陣列裡手寫或覆蓋的 alias）
 解析 Laravel facade alias，產生 IDE 用的 stub class。
 
 ## 這個 extension 做的事
 
-1. 打開一個含有 `composer.lock` 的專案時自動啟動
+1. 執行 `Laravel IDE Stubs: 產生／重新產生 alias stub` 時才開始處理
 2. 合併兩個來源的 alias：
    - `composer.lock` 裡 `packages` + `packages-dev` 的 `extra.laravel.aliases`
    - `config/app.php` 裡的 `aliases` 陣列（同名時以這裡為準，因為這是真正
@@ -17,8 +17,10 @@
    已移除但 `composer.lock` 沒更新）
 4. 產生 `class Alias extends \Target {}` 的 stub，寫在專案內的
    `.vscode/_ide_stubs.php`
-5. 自動確保專案根目錄的 `.gitignore` 有排除這個檔案，不會被 commit 進去
-6. 監看 `composer.lock` 變動，套件更新後自動重新產生
+5. 產生時確保專案根目錄的 `.gitignore` 有排除這個檔案，不會被 commit 進去
+
+打開 IDE、更新 `composer.lock` 或切換 workspace 時，extension **不會自動產生檔案，
+也不會修改 `.gitignore`**。
 
 因為 stub 檔案本身就在 workspace 目錄內，Intelephense 會**自動索引**到，
 不需要額外設定 `intelephense.environment.includePaths`，
@@ -47,12 +49,12 @@
 
 按 `Cmd/Ctrl + Shift + P` 打開命令面板：
 
-- `Laravel IDE Stubs: 重新產生 alias stub` — 立即重新掃描並產生
+- `Laravel IDE Stubs: 產生／重新產生 alias stub` — 立即重新掃描並產生
 - `Laravel IDE Stubs: 顯示 log` — 查看執行紀錄，包含解析到的完整 alias 清單，方便除錯
 
 ## 關於 `.gitignore`
 
-extension 第一次執行時，會自動在專案根目錄的 `.gitignore` 加入：
+第一次手動執行產生指令時，extension 會在專案根目錄的 `.gitignore` 加入：
 
 ```gitignore
 # Laravel IDE Alias Stubs — 自動產生，不需要進版控
