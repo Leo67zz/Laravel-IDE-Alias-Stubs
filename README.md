@@ -40,10 +40,16 @@
 `AliasLoader::getInstance()->alias(...)`、或直接用 `class_alias()`
 在程式碼裡動態註冊的，這種不是靜態內容，extension 掃不到，需要另外手動處理。
 
-## 安裝方式（內部 .vsix）
+## 安裝方式（.vsix）
 
-拖曳 `.vsix` 檔案到 VSCode 視窗，或用 Extensions 面板的
-**Install from VSIX...**。
+1. 前往 [GitHub Releases](https://github.com/Leo67zz/Laravel-IDE-Alias-Stubs/releases/latest)，下載對應版本的 `laravel-ide-stubs-<版本>.vsix`。
+2. 在 VSCode 的 Extensions 面板選擇 **Install from VSIX...**，或使用以下指令：
+
+```bash
+code --install-extension laravel-ide-stubs-0.7.0.vsix
+```
+
+請依實際下載的檔名調整版本號。
 
 ## 手動指令
 
@@ -75,12 +81,27 @@
 ## 開發
 
 ```bash
-npm install
+npm ci
 npm run compile   # 或 npm run watch
 ```
 
 打包成 .vsix：
 
 ```bash
-npx @vscode/vsce package
+npx --yes @vscode/vsce@3.6.0 package --no-dependencies --allow-missing-repository --skip-license
 ```
+
+## 發佈新版本
+
+更新 `package.json` 與 `package-lock.json` 的版本號後，將變更 commit 並 push 到 `main`，再建立對應的版本 tag。例如：
+
+```bash
+npm version 0.8.0 --no-git-tag-version
+git add package.json package-lock.json
+git commit -m "chore: release v0.8.0"
+git push origin main
+git tag v0.8.0
+git push origin v0.8.0
+```
+
+GitHub Actions 會檢查 tag 與 `package.json` 版本一致、編譯並打包 VSIX，再建立 GitHub Release。也可在 [Actions](https://github.com/Leo67zz/Laravel-IDE-Alias-Stubs/actions) 的 Release VSIX 工作流程手動執行。安裝檔不需要 commit 到原始碼分支。已存在的同版本 Release 不會被覆蓋。
